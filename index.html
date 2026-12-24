@@ -389,7 +389,25 @@ body {
 
     <a href="#home" class="active">Home</a>
 
-    <a href="#about">Education</a>
+   <div class="dropdown">
+
+    <button class="dropbtn" onclick="toggleDropdown()">
+        About Me ▾
+    </button>
+
+    <div class="dropdown-content" id="aboutDropdown">
+
+        <a href="#education">Education</a>
+
+        <a href="#experience">Experience</a>
+
+        <a href="#awards">Awards and Scholarships</a>
+
+        <a href="#visits">Research Visits</a>
+
+    </div>
+
+</div>
 
     <a href="#research">Research</a>
 
@@ -398,8 +416,6 @@ body {
     <a href="#talks">Talks</a>
 
     <a href="#talks">Workshops and Conferences</a>
-
-    <a href="#teaching">Research Visits</a>
 
     <a href="#service">Teaching</a>
 
