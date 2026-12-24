@@ -376,18 +376,33 @@ body.hide-sidebar .main-content {
 }
 
 
-/* ===================================== */
-/* COPYRIGHT FOOTER                      */
-/* ===================================== */
+                                                         /* ===================================== */
+                                                         /*            COPYRIGHT FOOTER           */
+                                                         /* ===================================== */
 
-.footer {
-    margin-top: auto;
-    border-top: 1px solid #dddddd;
-    padding-top: 15px;
-    font-size: 15px;
-    color: #666666;
-}
+<footer class="footer"
+        style="display: flex;
+               justify-content: space-between;
+               align-items: center;
+               flex-wrap: wrap;
+               gap: 10px;
+               font-size: 17px;
+               color: #666666;">
 
+    <span>
+        &copy; <span id="year"></span> Saikat Giri
+    </span>
+
+    <span style="margin-left: auto; font-style: italic;">
+        Last updated on 24 December 2026
+    </span>
+
+</footer>
+
+
+                                                        /* ===================================== */
+                                                        /*        MOBILE RESPONSIVENESS          */
+                                                        /* ===================================== */
 
 /* ===================================== */
 /* MOBILE RESPONSIVENESS                 */
@@ -410,8 +425,14 @@ body.hide-sidebar .main-content {
     }
 
     .sidebar h1 {
-        font-size: 35px;
+        font-size: 38px;
         margin-top: 20px;
+    }
+
+    .position,
+    .interests,
+    .email {
+        font-size: 17px;
     }
 
     .social-links {
@@ -422,6 +443,7 @@ body.hide-sidebar .main-content {
     }
 
     .social-links a {
+        font-size: 18px;
         margin-bottom: 5px;
     }
 
@@ -440,7 +462,7 @@ body.hide-sidebar .main-content {
 
     .navbar > a,
     .navbar .dropbtn {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .navbar .dropdown-content {
@@ -450,8 +472,8 @@ body.hide-sidebar .main-content {
     }
 
     .navbar .dropdown-content a {
-        font-size: 17px;
-        padding: 4px 10px;
+        font-size: 18px;
+        padding: 3px 10px;
         line-height: 1.2;
         white-space: normal;
     }
@@ -461,30 +483,46 @@ body.hide-sidebar .main-content {
     }
 
     .section h2 {
-        font-size: 28px;
+        font-size: 30px;
         margin-bottom: 25px;
     }
 
+    .section h3 {
+        font-size: 22px;
+    }
+
+    .section p,
+    .section ul,
+    .section ol,
+    .section li {
+        font-size: 18px;
+        line-height: 1.65;
+    }
+
     .section p {
-        font-size: 17px;
-        line-height: 1.7;
         text-align: left;
     }
 
-    .section ul,
-    .section ol {
-        font-size: 17px;
+    .section a.cv-button,
+    .sidebar a[href^="mailto:"] {
+        font-size: 18px !important;
     }
 
     .infinity-text {
-        font-size: clamp(17px, 5vw, 24px);
+        font-size: 22px;
     }
 
     .footer {
+        font-size: 15px;
         margin-top: 50px;
     }
 
 }
+
+
+                                                          /* ===================================== */
+                                                          /*             REDUCED MOTION            */
+                                                          /* ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -493,6 +531,88 @@ body.hide-sidebar .main-content {
         display: none;
     }
 
+}
+
+                                                          /* Increase font size throughout the website */
+
+body {
+    font-size: 20px;
+}
+
+                                                                        /* Sidebar name */
+
+.sidebar h1 {
+    font-size: 42px;
+}
+
+                                                                    /* Sidebar information */
+
+.position,
+.interests,
+.email {
+    font-size: 17px;
+}
+
+                                                                     /* Academic profiles */
+
+.social-links a {
+    font-size: 20px;
+}
+
+                                                                      /* Navigation menu */
+
+.navbar > a,
+.navbar .dropbtn {
+    font-size: 20px;
+}
+
+                                                                      /* About Me dropdown */
+
+.navbar .dropdown-content a {
+    font-size: 20px;
+    padding: 3px 12px;
+    line-height: 1.2;
+}
+
+                                                                        /* Main headings */
+
+.section h2 {
+    font-size: 32px;
+}
+
+                                                                         /* Subheadings */
+
+.section h3 {
+    font-size: 23px;
+}
+
+                                                                     /* Paragraphs and lists */
+
+.section p,
+.section ul,
+.section ol,
+.section li {
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+                                                                  /* View CV and Email Me buttons */
+
+.section a.cv-button,
+.sidebar a[href^="mailto:"] {
+    font-size: 18px !important;
+}
+
+                                                                      /* Infinity animation */
+
+.infinity-text {
+    font-size: 28px;
+}
+
+                                                                       /* Copyright footer */
+
+.footer {
+    font-size: 15px;
 }
 
 </style>
@@ -532,43 +652,27 @@ body.hide-sidebar .main-content {
     </div>
 
 
-    <div class="email">
+    <div style="text-align: center; margin: 20px 0;">
 
-    <a href="mailto:saikatg.math@gmail.com"
-       style="color: #0000cc;
-              font-size: 17px;
-              text-decoration: underline;">
+    <a href="mailto:your-email@gmail.com"
+       style="
+           display: inline-block;
+           background-color: #0b3064;
+           color: #ffffff;
+           font-family: 'Times New Roman', Times, serif;
+           font-size: 18px;
+           font-weight: bold;
+           text-decoration: none;
+           padding: 10px 25px;
+           border-radius: 6px;
+           cursor: pointer;
+       ">
 
-        saikatg.math@gmail.com
+        Email Me
 
     </a>
 
 </div>
-
-
-    <div class="social-links">
-
-        <a href="https://orcid.org/0009-0009-6882-1191"
-           target="_blank" rel="noopener">
-            ORCID
-        </a>
-
-        <a href="https://arxiv.org/a/giri_s_3.html"
-           target="_blank" rel="noopener">
-            arXiv
-        </a>
-
-        <a href="https://www.researchgate.net/profile/Saikat-Giri-2"
-           target="_blank" rel="noopener">
-            ResearchGate
-        </a>
-
-        <a href="https://mathscinet.ams.org/mathscinet/author?authorId=1618001"
-           target="_blank" rel="noopener">
-            MathSciNet
-        </a>
-
-    </div>
 
 </aside>
 
