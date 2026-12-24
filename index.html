@@ -382,46 +382,257 @@ body {
 
 <main class="main-content">
 
+<style>
 
-<!-- NAVIGATION MENU -->
+/* Top-centred navigation menu */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    width: 100%;
+    padding: 12px 0;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-bottom: 2px solid #d2d8e0;
+    position: relative;
+    z-index: 1000;
+}
+
+/* Main navigation links */
+
+.navbar > a,
+.navbar .dropbtn {
+    display: inline-block;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0b3064;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 4px 0;
+    margin: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+}
+
+/* Main navigation hover effect */
+
+.navbar > a:hover,
+.navbar > a.active,
+.navbar .dropbtn:hover {
+    color: #0b3064;
+    border-bottom: 2px solid #0b3064;
+}
+
+/* About Me dropdown */
+
+.navbar .dropdown {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+/* Dropdown box */
+
+.navbar .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    transform: none;
+    width: max-content;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    padding: 5px 0;
+    margin: 0;
+    z-index: 1001;
+}
+
+/* Dropdown options */
+
+.navbar .dropdown-content a {
+    display: block;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0b3064;
+    background-color: #ffffff;
+    text-decoration: none;
+    text-align: left;
+    white-space: nowrap;
+    padding: 3px 12px;
+    margin: 0;
+    border: none !important;
+    line-height: 1.2;
+}
+
+/* Dropdown hover effect */
+
+.navbar .dropdown-content a:hover {
+    background-color: #f0f5fb;
+    color: #0b3064;
+    text-decoration: none;
+    border: none !important;
+}
+
+/* Show dropdown */
+
+.navbar .dropdown-content.show {
+    display: block;
+}
+
+/* Mobile responsiveness */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        justify-content: center;
+        gap: 8px 15px;
+        padding: 10px 0;
+    }
+
+    .navbar > a,
+    .navbar .dropbtn {
+        font-size: 17px;
+    }
+
+    .navbar .dropdown-content {
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 90vw;
+        padding: 4px 0;
+    }
+
+    .navbar .dropdown-content a {
+        font-size: 17px;
+        padding: 3px 10px;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+}
+
+</style>
+
+
+<!-- ============================= -->
+<!-- NAVIGATION MENU               -->
+<!-- ============================= -->
 
 <nav class="navbar">
 
     <a href="#home" class="active">Home</a>
 
-   <div class="dropdown">
 
-    <button class="dropbtn" onclick="toggleDropdown()">
-        About Me ▾
-    </button>
+    <!-- About Me -->
 
-    <div class="dropdown-content" id="aboutDropdown">
+    <div class="dropdown">
 
-        <a href="#education">Education</a>
+        <button type="button"
+                class="dropbtn"
+                onclick="toggleDropdown()">
 
-        <a href="#experience">Experience</a>
+            About Me ▾
 
-        <a href="#awards">Awards and Scholarships</a>
+        </button>
 
-        <a href="#visits">Research Visits</a>
+        <div class="dropdown-content" id="aboutDropdown">
+
+            <a href="#education">Education</a>
+
+            <a href="#experience">Experience</a>
+
+            <a href="#awards">Awards and Scholarships</a>
+
+            <a href="#visits">Research Visits</a>
+
+        </div>
 
     </div>
 
-</div>
+
+    <!-- Research -->
 
     <a href="#research">Research</a>
 
+
+    <!-- Publications -->
+
     <a href="#publications">Publications</a>
+
+
+    <!-- Talks -->
 
     <a href="#talks">Talks</a>
 
-    <a href="#talks">Workshops and Conferences</a>
 
-    <a href="#service">Teaching</a>
+    <!-- Workshops and Conferences -->
+
+    <a href="#workshops">Workshops and Conferences</a>
+
+
+    <!-- Teaching -->
+
+    <a href="#teaching">Teaching</a>
+
+
+    <!-- Contact -->
 
     <a href="#contact">Contact</a>
 
 </nav>
+
+
+<!-- ============================= -->
+<!-- DROPDOWN JAVASCRIPT           -->
+<!-- ============================= -->
+
+<script>
+
+function toggleDropdown() {
+
+    document.getElementById("aboutDropdown")
+        .classList.toggle("show");
+
+}
+
+/* Close dropdown when clicking outside */
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".dropbtn")) {
+
+        document.getElementById("aboutDropdown")
+            .classList.remove("show");
+
+    }
+
+});
+
+/* Close dropdown when pressing Escape */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        document.getElementById("aboutDropdown")
+            .classList.remove("show");
+
+    }
+
+});
+
+</script>
 
 
 <!-- ============================= -->
