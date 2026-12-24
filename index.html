@@ -8,7 +8,15 @@
 
 <title>Saikat Giri | Mathematics</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Academicons -->
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
 <style>
 
@@ -23,10 +31,10 @@
 body {
     margin: 0;
     padding: 0;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
     background-color: #ffffff;
-    color: #111111;
+    color: #222222;
 }
 
 
@@ -64,9 +72,10 @@ body {
 /* Name */
 
 .sidebar h1 {
-    font-size: 42px;
+    font-size: 38px;
+    font-weight: bold;
     color: #0b3064;
-    margin-top: 48px;
+    margin-top: 45px;
     margin-bottom: 18px;
 }
 
@@ -74,8 +83,8 @@ body {
 /* Academic information */
 
 .sidebar .position {
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     margin-top: 0;
     margin-bottom: 30px;
 }
@@ -84,8 +93,8 @@ body {
 /* Research interests */
 
 .sidebar .interests {
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     margin-top: 0;
     margin-bottom: 30px;
 }
@@ -103,11 +112,11 @@ body {
     display: inline-block;
     background-color: #0b3064;
     color: #ffffff;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
     font-weight: bold;
     text-decoration: none;
-    padding: 10px 25px;
+    padding: 10px 24px;
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.3s ease;
@@ -160,7 +169,7 @@ body.hide-sidebar .main-content {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px 22px;
+    gap: 10px 20px;
     width: 100%;
     padding: 12px 0;
     margin: 0 auto;
@@ -177,8 +186,8 @@ body.hide-sidebar .main-content {
 .navbar > a,
 .navbar .dropbtn {
     display: inline-block;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
     font-weight: bold;
     color: #0b3064;
     background: transparent;
@@ -239,15 +248,15 @@ body.hide-sidebar .main-content {
 
 .navbar .dropdown-content a {
     display: block;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
     font-weight: bold;
     color: #0b3064;
     background-color: #ffffff;
     text-decoration: none;
     text-align: left;
     white-space: nowrap;
-    padding: 3px 12px;
+    padding: 4px 12px;
     margin: 0;
     border: none;
     line-height: 1.2;
@@ -278,7 +287,7 @@ body.hide-sidebar .main-content {
 
 .section {
     display: none;
-    padding-top: 35px;
+    padding-top: 30px;
     padding-bottom: 35px;
 }
 
@@ -290,30 +299,35 @@ body.hide-sidebar .main-content {
 /* Main headings */
 
 .section h2 {
-    font-size: 32px;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
     color: #0b3064;
     margin-top: 20px;
-    margin-bottom: 40px;
+    margin-bottom: 35px;
 }
 
 
 /* Subheadings */
 
 .section h3 {
-    font-size: 23px;
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    font-weight: bold;
     color: #0b3064;
-    margin-top: 30px;
-    margin-bottom: 18px;
+    margin-top: 28px;
+    margin-bottom: 16px;
 }
 
 
 /* Paragraphs */
 
 .section p {
-    font-size: 18px;
-    line-height: 1.65;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
     text-align: justify;
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
 
@@ -333,15 +347,25 @@ body.hide-sidebar .main-content {
 
 .section ul,
 .section ol {
-    font-size: 18px;
-    line-height: 1.65;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
     padding-left: 28px;
 }
 
 .section li {
-    font-size: 18px;
-    line-height: 1.65;
-    margin-bottom: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+
+/* Mathematical notation */
+
+.section sup,
+.section sub {
+    font-size: 75%;
 }
 
 
@@ -353,11 +377,11 @@ body.hide-sidebar .main-content {
     display: inline-block;
     background-color: #0b3064;
     color: #ffffff;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
     font-weight: bold;
     text-decoration: none;
-    padding: 12px 30px;
+    padding: 11px 28px;
     border-radius: 6px;
     border: none;
     cursor: pointer;
@@ -372,6 +396,66 @@ body.hide-sidebar .main-content {
 
 
 /* ===================================== */
+/* PUBLICATIONS                          */
+/* ===================================== */
+
+#publications li {
+    font-size: 17px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+}
+
+#publications .publication-title {
+    font-size: 17px;
+}
+
+#publications .publication-details {
+    font-size: 17px;
+}
+
+#publications .journal {
+    color: #0000FF;
+}
+
+#publications .publication-link {
+    color: #008000;
+    text-decoration: underline;
+}
+
+
+/* ===================================== */
+/* TEACHING                              */
+/* ===================================== */
+
+#teaching li {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+#teaching .course {
+    color: #00008B;
+}
+
+
+/* ===================================== */
+/* CONTACT                               */
+/* ===================================== */
+
+#contact p {
+    font-size: 17px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+#contact .icon {
+    display: inline-block;
+    width: 30px;
+    color: #555555;
+}
+
+
+/* ===================================== */
 /* INFINITY ANIMATION                    */
 /* ===================================== */
 
@@ -382,8 +466,8 @@ body.hide-sidebar .main-content {
 }
 
 .infinity-text {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 28px;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
     font-weight: bold;
     color: #800000;
     letter-spacing: 0.3px;
@@ -422,8 +506,8 @@ body.hide-sidebar .main-content {
     margin-top: auto;
     padding: 15px 0 10px;
     border-top: 1px solid #dddddd;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
     color: #666666;
 }
 
@@ -451,6 +535,7 @@ body.hide-sidebar .main-content {
         flex-direction: column;
         min-height: 100vh;
         min-height: 100dvh;
+        font-size: 16px;
     }
 
     .sidebar {
@@ -469,21 +554,21 @@ body.hide-sidebar .main-content {
     }
 
     .sidebar h1 {
-        font-size: 38px;
+        font-size: 34px;
         margin-top: 20px;
         margin-bottom: 18px;
     }
 
     .sidebar .position {
-        font-size: 17px;
-        line-height: 1.65;
+        font-size: 16px;
+        line-height: 1.6;
         margin-top: 0;
         margin-bottom: 30px;
     }
 
     .sidebar .interests {
-        font-size: 17px;
-        line-height: 1.65;
+        font-size: 16px;
+        line-height: 1.6;
         margin-top: 0;
         margin-bottom: 30px;
     }
@@ -511,7 +596,9 @@ body.hide-sidebar .main-content {
 
     .navbar > a,
     .navbar .dropbtn {
-        font-size: 18px;
+        font-size: 16px;
+        white-space: normal;
+        text-align: center;
     }
 
     .navbar .dropdown-content {
@@ -521,8 +608,8 @@ body.hide-sidebar .main-content {
     }
 
     .navbar .dropdown-content a {
-        font-size: 18px;
-        padding: 3px 10px;
+        font-size: 16px;
+        padding: 4px 10px;
         line-height: 1.2;
         white-space: normal;
         border: none;
@@ -534,20 +621,23 @@ body.hide-sidebar .main-content {
     }
 
     .section h2 {
-        font-size: 30px;
+        font-size: 26px;
         margin-bottom: 25px;
     }
 
     .section h3 {
-        font-size: 22px;
+        font-size: 20px;
     }
 
     .section p,
     .section ul,
     .section ol,
-    .section li {
-        font-size: 22px;
-        line-height: 1.65;
+    .section li,
+    #publications li,
+    #teaching li,
+    #contact p {
+        font-size: 16px;
+        line-height: 1.6;
     }
 
     .section p {
@@ -556,17 +646,17 @@ body.hide-sidebar .main-content {
 
     .section a.cv-button,
     .email-button {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .infinity-text {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .footer {
         margin-top: auto;
         padding: 12px 0 8px;
-        font-size: 14px;
+        font-size: 13px;
         gap: 6px;
     }
 
@@ -595,13 +685,6 @@ body.hide-sidebar .main-content {
 
 }
 
-/* Font family for the entire website */
-
-body,
-body *:not(i):not(.icon) {
-    font-family: Arial, sans-serif !important;
-}
-    
 </style>
 
 </head>
@@ -917,7 +1000,7 @@ body *:not(i):not(.icon) {
     Here is a <a href="https://arxiv.org/list/math.FA/recent" target="_blank" rel="noopener">link</a> to the recent listings in functional analysis on arXiv and a
     <a href="#publications">link</a> to my papers. For further publication details, please refer to 
         <a href="https://arxiv.org/a/giri_s_3.html" target="_blank" rel="noopener">arXiv</a>,
-        <a href="YOUR_GOOGLE_SCHOLAR_PROFILE_LINK" target="_blank" rel="noopener">Google Scholar</a>,
+        <a href="https://scholar.google.com/citations?user=jyze2swAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>,
         <a href="https://orcid.org/0009-0009-6882-1191" target="_blank" rel="noopener">ORCID</a>,
         <a href="https://www.researchgate.net/profile/Saikat-Giri-2" target="_blank" rel="noopener">ResearchGate</a> and
         <a href="https://mathscinet.ams.org/mathscinet/author?authorId=1618001" target="_blank" rel="noopener">MathSciNet</a>.
