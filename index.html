@@ -22,6 +22,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: "Times New Roman", Times, serif;
+    font-size: 20px;
     background-color: #ffffff;
     color: #111111;
 }
@@ -70,51 +71,50 @@ body {
 
 /* Academic information */
 
-.position {
+.sidebar .position {
     font-size: 17px;
     line-height: 1.65;
-    margin-bottom: 18px;
-}
-
-.interests {
-    font-size: 17px;
-    line-height: 1.65;
-    margin-bottom: 20px;
+    margin-top: 0;
+    margin-bottom: 30px;
 }
 
 
-/* Email */
+/* Research interests */
 
-.email {
+.sidebar .interests {
     font-size: 17px;
+    line-height: 1.65;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+
+/* Email button */
+
+.sidebar .email {
+    text-align: center;
+    margin-top: 0;
     margin-bottom: 25px;
-    overflow-wrap: anywhere;
 }
 
-.email a {
-    color: blue;
-    text-decoration: underline;
-}
-
-
-/* Academic profiles */
-
-.social-links {
-    margin-top: 28px;
-}
-
-.social-links a {
-    display: block;
-    color: #0b3064;
+.email-button {
+    display: inline-block;
+    background-color: #0b3064;
+    color: #ffffff;
+    font-family: "Times New Roman", Times, serif;
     font-size: 18px;
     font-weight: bold;
     text-decoration: none;
-    margin-bottom: 13px;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-.social-links a:hover {
-    color: #800000;
-    text-decoration: underline;
+.email-button:hover {
+    background-color: #174b8c;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 
@@ -125,8 +125,9 @@ body {
 .main-content {
     margin-left: 28%;
     width: 72%;
-    padding: 20px 45px 30px;
+    padding: 20px 45px 20px;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
@@ -144,7 +145,7 @@ body.hide-sidebar .sidebar {
 body.hide-sidebar .main-content {
     margin-left: 0;
     width: 100%;
-    padding: 20px 6% 30px;
+    padding: 20px 6% 20px;
 }
 
 
@@ -169,13 +170,13 @@ body.hide-sidebar .main-content {
 }
 
 
-/* Navigation links */
+/* Main navigation links */
 
 .navbar > a,
 .navbar .dropbtn {
     display: inline-block;
     font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     color: #0b3064;
     background: transparent;
@@ -237,7 +238,7 @@ body.hide-sidebar .main-content {
 .navbar .dropdown-content a {
     display: block;
     font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     color: #0b3064;
     background-color: #ffffff;
@@ -276,6 +277,7 @@ body.hide-sidebar .main-content {
 .section {
     display: none;
     padding-top: 35px;
+    padding-bottom: 35px;
 }
 
 .section.active {
@@ -307,7 +309,7 @@ body.hide-sidebar .main-content {
 
 .section p {
     font-size: 18px;
-    line-height: 1.75;
+    line-height: 1.65;
     text-align: justify;
     margin-bottom: 28px;
 }
@@ -330,12 +332,40 @@ body.hide-sidebar .main-content {
 .section ul,
 .section ol {
     font-size: 18px;
-    line-height: 1.7;
+    line-height: 1.65;
     padding-left: 28px;
 }
 
 .section li {
+    font-size: 18px;
+    line-height: 1.65;
     margin-bottom: 18px;
+}
+
+
+/* ===================================== */
+/* VIEW CV BUTTON                        */
+/* ===================================== */
+
+.section a.cv-button {
+    display: inline-block;
+    background-color: #0b3064;
+    color: #ffffff;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.section a.cv-button:hover {
+    background-color: #174b8c;
+    color: #ffffff;
+    text-decoration: none;
 }
 
 
@@ -373,65 +403,6 @@ body.hide-sidebar .main-content {
         opacity: 0;
     }
 
-}
-
-
-                                                         /* ===================================== */
-                                                         /*            COPYRIGHT FOOTER           */
-                                                         /* ===================================== */
-
-<footer class="footer">
-
-    <span class="copyright">
-        &copy; <span id="year">2026</span> Saikat Giri
-    </span>
-
-    <span class="last-updated">
-        Last updated on 24 December 2026
-    </span>
-
-</footer>
-
-</main>
-
-
-                                                        /* ===================================== */
-                                                        /*        MOBILE RESPONSIVENESS          */
-                                                        /* ===================================== */
-
-/* ===================================== */
-/* LEFT SIDEBAR SPACING                  */
-/* ===================================== */
-
-.sidebar .position {
-    font-size: 17px;
-    line-height: 1.65;
-    margin-top: 0;
-    margin-bottom: 30px;
-}
-
-.sidebar .interests {
-    font-size: 17px;
-    line-height: 1.65;
-    margin-top: 0;
-    margin-bottom: 30px;
-}
-
-.sidebar .email {
-    margin-top: 0;
-    margin-bottom: 25px;
-}
-
-
-/* ===================================== */
-/* MAIN CONTENT LAYOUT                   */
-/* ===================================== */
-
-.main-content {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
 }
 
 
@@ -473,6 +444,13 @@ body.hide-sidebar .main-content {
 
 @media screen and (max-width: 900px) {
 
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
     .sidebar {
         position: relative;
         width: 100%;
@@ -480,6 +458,7 @@ body.hide-sidebar .main-content {
         padding: 30px 20px;
         border-right: none;
         border-bottom: 1px solid #d5dce5;
+        flex-shrink: 0;
     }
 
     .profile-photo {
@@ -508,32 +487,17 @@ body.hide-sidebar .main-content {
     }
 
     .sidebar .email {
-        font-size: 17px;
         margin-top: 0;
         margin-bottom: 25px;
-    }
-
-    .social-links {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-    }
-
-    .social-links a {
-        font-size: 18px;
-        margin-bottom: 5px;
     }
 
     .main-content,
     body.hide-sidebar .main-content {
         margin-left: 0;
         width: 100%;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
+        min-height: 0;
+        flex: 1;
         padding: 15px 20px 20px;
-        box-sizing: border-box;
     }
 
     .navbar {
@@ -564,6 +528,7 @@ body.hide-sidebar .main-content {
 
     .section {
         padding-top: 15px;
+        padding-bottom: 30px;
     }
 
     .section h2 {
@@ -588,8 +553,8 @@ body.hide-sidebar .main-content {
     }
 
     .section a.cv-button,
-    .sidebar a[href^="mailto:"] {
-        font-size: 18px !important;
+    .email-button {
+        font-size: 18px;
     }
 
     .infinity-text {
@@ -597,11 +562,6 @@ body.hide-sidebar .main-content {
     }
 
     .footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        width: 100%;
         margin-top: auto;
         padding: 12px 0 8px;
         font-size: 14px;
@@ -615,7 +575,6 @@ body.hide-sidebar .main-content {
     .last-updated {
         margin-left: auto;
         text-align: right;
-        font-style: italic;
     }
 
 }
@@ -638,94 +597,6 @@ body.hide-sidebar .main-content {
 
 </head>
 
-<body>
-
-                                                          /* Increase font size throughout the website */
-
-body {
-    font-size: 20px;
-}
-
-                                                                        /* Sidebar name */
-
-.sidebar h1 {
-    font-size: 42px;
-}
-
-                                                                    /* Sidebar information */
-
-.position,
-.interests,
-.email {
-    font-size: 17px;
-}
-
-                                                                     /* Academic profiles */
-
-.social-links a {
-    font-size: 20px;
-}
-
-                                                                      /* Navigation menu */
-
-.navbar > a,
-.navbar .dropbtn {
-    font-size: 20px;
-}
-
-                                                                      /* About Me dropdown */
-
-.navbar .dropdown-content a {
-    font-size: 20px;
-    padding: 3px 12px;
-    line-height: 1.2;
-}
-
-                                                                        /* Main headings */
-
-.section h2 {
-    font-size: 32px;
-}
-
-                                                                         /* Subheadings */
-
-.section h3 {
-    font-size: 23px;
-}
-
-                                                                     /* Paragraphs and lists */
-
-.section p,
-.section ul,
-.section ol,
-.section li {
-    font-size: 18px;
-    line-height: 1.65;
-}
-
-                                                                  /* View CV and Email Me buttons */
-
-.section a.cv-button,
-.sidebar a[href^="mailto:"] {
-    font-size: 18px !important;
-}
-
-                                                                      /* Infinity animation */
-
-.infinity-text {
-    font-size: 28px;
-}
-
-                                                                       /* Copyright footer */
-
-.footer {
-    font-size: 15px;
-}
-
-</style>
-
-</head>
-
 
 <body>
 
@@ -736,12 +607,21 @@ body {
 
 <aside class="sidebar">
 
+
+    <!-- Profile photograph -->
+
     <img
         class="profile-photo"
         src="https://drive.google.com/thumbnail?id=1lFC2ACh9NC_pIglaaXl86QA-1yHia1FK&amp;sz=w1000"
         alt="Saikat Giri">
 
+
+    <!-- Name -->
+
     <h1>Saikat Giri</h1>
+
+
+    <!-- Academic information -->
 
     <div class="position">
 
@@ -751,6 +631,9 @@ body {
 
     </div>
 
+
+    <!-- Research interests -->
+
     <div class="interests">
 
         Operator Theory<br>
@@ -759,27 +642,19 @@ body {
     </div>
 
 
-    <div style="text-align: center; margin: 20px 0;">
+    <!-- Email button -->
 
-    <a href="mailto:your-email@gmail.com"
-       style="
-           display: inline-block;
-           background-color: #0b3064;
-           color: #ffffff;
-           font-family: 'Times New Roman', Times, serif;
-           font-size: 18px;
-           font-weight: bold;
-           text-decoration: none;
-           padding: 10px 25px;
-           border-radius: 6px;
-           cursor: pointer;
-       ">
+    <div class="email">
 
-        Email Me
+        <a href="mailto:your-email@gmail.com"
+           class="email-button">
 
-    </a>
+            Email Me
 
-</div>
+        </a>
+
+    </div>
+
 
 </aside>
 
@@ -814,7 +689,8 @@ body {
 
         </button>
 
-        <div class="dropdown-content" id="aboutDropdown">
+        <div class="dropdown-content"
+             id="aboutDropdown">
 
             <a href="#experience">Experience</a>
 
@@ -853,88 +729,61 @@ body {
     <h2>Welcome</h2>
 
     <p>
-        I am a Research Associate in the <a href="https://www.iitg.ac.in/maths/">Department of Mathematics</a> at <a href="https://www.iitg.ac.in/">IIT Guwahati</a>. I obtained my Ph.D. from <a href="https://www.iitg.ac.in/">IIT Guwahati</a>, working under the supervision of <a href="https://sites.google.com/view/arupchattopadhyay/home">Dr. Arup Chattopadhyay</a>.
+
+        I am a Research Associate in the
+        <a href="https://www.iitg.ac.in/maths/">
+            Department of Mathematics</a>
+        at
+        <a href="https://www.iitg.ac.in/">
+            IIT Guwahati</a>.
+
+        I obtained my Ph.D. from
+        <a href="https://www.iitg.ac.in/">
+            IIT Guwahati</a>,
+        working under the supervision of
+        <a href="https://sites.google.com/view/arupchattopadhyay/home">
+            Dr. Arup Chattopadhyay</a>.
+
     </p>
 
     <p>
-        My research interests lie primarily in operator theory, particularly in Multilinear Operator Integrals (MOIs) and their applications to perturbation theory.
+
+        My research interests lie primarily in operator theory,
+        particularly in Multilinear Operator Integrals (MOIs)
+        and their applications to perturbation theory.
+
     </p>
 
-   <style>
 
-.section a.cv-button {
-    display: inline-block;
-    background-color: #0b3064;
-    color: #ffffff;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
-    font-weight: bold;
-    text-decoration: none;
-    padding: 12px 30px;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
+    <!-- Curriculum Vitae -->
 
-.section a.cv-button:hover {
-    background-color: #174b8c;
-    color: #ffffff;
-    text-decoration: none;
-}
+    <p style="margin-bottom: 15px;">
 
-</style>
+        A complete version of my curriculum vitae
+        is available below.
 
-<p style="margin-bottom: 15px;">
-    A complete version of my curriculum vitae
-    is available below.
-</p>
+    </p>
 
-<a class="cv-button"
-   href="https://drive.google.com/file/d/1ocC5M1qXtksnibPL8YPl5lh_PK8_8aGu/view?usp=sharing"
-   target="_blank"
-   rel="noopener">
-    View CV
-</a>
+    <a class="cv-button"
+       href="https://drive.google.com/file/d/1ocC5M1qXtksnibPL8YPl5lh_PK8_8aGu/view?usp=sharing"
+       target="_blank"
+       rel="noopener">
+
+        View CV
+
+    </a>
 
 
     <!-- Infinity animation -->
 
     <div class="infinity-footer">
 
-        <span class="infinity-text" id="infinityText">In the realm of Infinity...</span><span
+        <span class="infinity-text"
+              id="infinityText">In the realm of Infinity...</span><span
               class="infinity-cursor"
               aria-hidden="true"></span>
 
     </div>
-
-</section>
-
-
-<!-- ===================================== -->
-<!-- EDUCATION                             -->
-<!-- ===================================== -->
-
-<section id="education" class="section">
-
-    <h2>Education</h2>
-
-    <ul>
-
-        <li>
-            <strong>Ph.D. in Mathematics (Ongoing)</strong><br>
-            Indian Institute of Technology Guwahati<br>
-            Supervisor:
-            <a href="https://sites.google.com/view/arupchattopadhyay/home">
-                Dr. Arup Chattopadhyay
-            </a>
-        </li>
-
-        <!-- Add your M.Sc. details here -->
-
-        <!-- Add your B.Sc. details here -->
-
-    </ul>
 
 </section>
 
@@ -951,11 +800,57 @@ body {
 
         <li>
 
+            <strong>Research Associate</strong><br>
+            Department of Mathematics<br>
+            Indian Institute of Technology Guwahati
+
+        </li>
+
+        <li>
+
             <strong>Research Scholar</strong><br>
             Department of Mathematics<br>
             Indian Institute of Technology Guwahati
 
         </li>
+
+    </ul>
+
+</section>
+
+
+<!-- ===================================== -->
+<!-- EDUCATION                             -->
+<!-- ===================================== -->
+
+<section id="education" class="section">
+
+    <h2>Education</h2>
+
+    <ul>
+
+        <li>
+
+            <strong>Ph.D. in Mathematics</strong><br>
+
+            Indian Institute of Technology Guwahati<br>
+
+            Supervisor:
+
+            <a href="https://sites.google.com/view/arupchattopadhyay/home">
+
+                Dr. Arup Chattopadhyay
+
+            </a>
+
+        </li>
+
+
+        <!-- Add your M.Sc. details here -->
+
+
+        <!-- Add your B.Sc. details here -->
+
 
     </ul>
 
@@ -1020,36 +915,67 @@ body {
     <h2>Publications and Preprints</h2>
 
     <p>
-        My research articles and preprints can be found on
-        the following academic platforms.
+
+        My research articles and preprints can be found
+        on the following academic platforms.
+
     </p>
 
     <ul>
 
         <li>
+
             <a href="https://arxiv.org/a/giri_s_3.html"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
                 arXiv
+
             </a>
+
         </li>
 
         <li>
+
             <a href="https://www.researchgate.net/profile/Saikat-Giri-2"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
                 ResearchGate
+
             </a>
+
         </li>
 
         <li>
+
             <a href="https://mathscinet.ams.org/mathscinet/author?authorId=1618001"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
                 MathSciNet
+
             </a>
+
+        </li>
+
+        <li>
+
+            <a href="https://orcid.org/0009-0009-6882-1191"
+               target="_blank"
+               rel="noopener">
+
+                ORCID
+
+            </a>
+
         </li>
 
     </ul>
 
-    <!-- Add your publications here -->
+
+    <!-- Add individual publications here -->
+
 
 </section>
 
@@ -1121,12 +1047,22 @@ body {
 
 
 <!-- ===================================== -->
-<!-- FOOTER                                -->
+<!-- COPYRIGHT AND LAST UPDATED            -->
 <!-- ===================================== -->
 
 <footer class="footer">
 
-    &copy; <span id="year"></span> Saikat Giri
+    <span class="copyright">
+
+        &copy; <span id="year">2026</span> Saikat Giri
+
+    </span>
+
+    <span class="last-updated">
+
+        Last updated on 24 December 2026
+
+    </span>
 
 </footer>
 
@@ -1157,6 +1093,8 @@ function closeDropdown() {
 }
 
 
+/* Position dropdown inside the screen */
+
 function positionDropdown() {
 
     dropdown.style.left = "-12px";
@@ -1182,11 +1120,16 @@ function positionDropdown() {
 }
 
 
+/* Open and close dropdown */
+
 aboutButton.addEventListener("click", function() {
 
     const opened = dropdown.classList.toggle("show");
 
-    aboutButton.setAttribute("aria-expanded", String(opened));
+    aboutButton.setAttribute(
+        "aria-expanded",
+        String(opened)
+    );
 
     if (opened) {
 
@@ -1267,7 +1210,9 @@ function showSection() {
 
     /* Default page */
 
-    if (!Array.from(sections).some(section => section.id === page)) {
+    if (!Array.from(sections).some(
+        section => section.id === page
+    )) {
 
         page = "home";
 
@@ -1298,7 +1243,8 @@ function showSection() {
 
     links.forEach(function(link) {
 
-        const active = link.getAttribute("href") === "#" + page;
+        const active =
+            link.getAttribute("href") === "#" + page;
 
         link.classList.toggle("active", active);
 
@@ -1319,8 +1265,8 @@ function showSection() {
 
     const aboutPages = [
 
-        "education",
         "experience",
+        "education",
         "awards",
         "visits"
 
@@ -1332,12 +1278,12 @@ function showSection() {
     );
 
 
-    /* Close dropdown */
+    /* Close the dropdown */
 
     closeDropdown();
 
 
-    /* Return to top */
+    /* Return to the top of the page */
 
     window.scrollTo(0, 0);
 
@@ -1369,6 +1315,7 @@ document.getElementById("year").textContent =
 
     if (!element) return;
 
+
     if (window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches) {
@@ -1378,6 +1325,7 @@ document.getElementById("year").textContent =
         return;
 
     }
+
 
     let index = 0;
 
