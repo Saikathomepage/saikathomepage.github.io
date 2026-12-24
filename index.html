@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
-<!-- Saikat Giri's Academic Homepage -->
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,7 +10,9 @@
 
 <style>
 
-/* General settings */
+/* ===================================== */
+/* GENERAL SETTINGS                      */
+/* ===================================== */
 
 * {
     box-sizing: border-box;
@@ -25,7 +26,10 @@ body {
     color: #111111;
 }
 
-/* Left sidebar */
+
+/* ===================================== */
+/* LEFT SIDEBAR                          */
+/* ===================================== */
 
 .sidebar {
     position: fixed;
@@ -40,26 +44,29 @@ body {
     overflow-y: auto;
 }
 
+
 /* Profile photograph */
 
 .profile-photo {
     width: 240px;
-    height: 240px;
     max-width: 100%;
+    aspect-ratio: 1;
     object-fit: cover;
     object-position: center;
     border-radius: 13px;
     border: 1px solid #cccccc;
 }
 
+
 /* Name */
 
 .sidebar h1 {
     font-size: 42px;
     color: #0b3064;
-    margin-top: 52px;
+    margin-top: 48px;
     margin-bottom: 18px;
 }
+
 
 /* Academic information */
 
@@ -75,11 +82,12 @@ body {
     margin-bottom: 20px;
 }
 
+
 /* Email */
 
 .email {
     font-size: 17px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     overflow-wrap: anywhere;
 }
 
@@ -87,6 +95,7 @@ body {
     color: blue;
     text-decoration: underline;
 }
+
 
 /* Academic profiles */
 
@@ -100,7 +109,7 @@ body {
     font-size: 18px;
     font-weight: bold;
     text-decoration: none;
-    margin-bottom: 15px;
+    margin-bottom: 13px;
 }
 
 .social-links a:hover {
@@ -108,74 +117,203 @@ body {
     text-decoration: underline;
 }
 
-/* Right side content */
+
+/* ===================================== */
+/* MAIN CONTENT                          */
+/* ===================================== */
 
 .main-content {
     margin-left: 28%;
     width: 72%;
-    padding: 30px 50px;
+    padding: 20px 45px 30px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* Navigation menu */
+
+/* Hide sidebar outside Home */
+
+body.hide-sidebar .sidebar {
+    display: none;
+}
+
+
+/* Full-width layout outside Home */
+
+body.hide-sidebar .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 6% 30px;
+}
+
+
+/* ===================================== */
+/* NAVIGATION MENU                       */
+/* ===================================== */
 
 .navbar {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 14px 26px;
-    padding-bottom: 15px;
+    gap: 10px 22px;
+    width: 100%;
+    padding: 12px 0;
+    margin: 0 auto;
+    background-color: #ffffff;
     border-bottom: 2px solid #d2d8e0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.navbar a {
-    color: #0b3064;
+
+/* Navigation links */
+
+.navbar > a,
+.navbar .dropbtn {
+    display: inline-block;
+    font-family: "Times New Roman", Times, serif;
     font-size: 18px;
     font-weight: bold;
-    text-decoration: none;
-    padding-bottom: 4px;
+    color: #0b3064;
+    background: transparent;
+    border: none;
     border-bottom: 2px solid transparent;
+    padding: 4px 0;
+    margin: 0;
+    text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
+    line-height: 1.3;
 }
 
-.navbar a:hover {
+
+/* Navigation hover and active effects */
+
+.navbar > a:hover,
+.navbar > a.active,
+.navbar .dropbtn:hover,
+.navbar .dropbtn.active {
+    color: #0b3064;
     border-bottom: 2px solid #0b3064;
 }
 
-.navbar a.active {
-    border-bottom: 2px solid #0b3064;
+
+/* ===================================== */
+/* ABOUT ME DROPDOWN                     */
+/* ===================================== */
+
+.navbar .dropdown {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
 }
 
-/* Content sections */
+
+/* Dropdown box */
+
+.navbar .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    width: max-content;
+    max-width: 92vw;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    padding: 5px 0;
+    margin: 0;
+    z-index: 1001;
+}
+
+
+/* Dropdown options */
+
+.navbar .dropdown-content a {
+    display: block;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0b3064;
+    background-color: #ffffff;
+    text-decoration: none;
+    text-align: left;
+    white-space: nowrap;
+    padding: 3px 12px;
+    margin: 0;
+    border: none;
+    line-height: 1.2;
+}
+
+
+/* Dropdown hover effect */
+
+.navbar .dropdown-content a:hover,
+.navbar .dropdown-content a.active {
+    background-color: #f0f5fb;
+    color: #0b3064;
+    text-decoration: none;
+    border: none;
+}
+
+
+/* Display dropdown */
+
+.navbar .dropdown-content.show {
+    display: block;
+}
+
+
+/* ===================================== */
+/* CONTENT SECTIONS                      */
+/* ===================================== */
 
 .section {
     display: none;
-    padding-top: 38px;
+    padding-top: 35px;
 }
 
 .section.active {
     display: block;
 }
 
+
+/* Main headings */
+
 .section h2 {
     font-size: 32px;
     color: #0b3064;
-    margin-bottom: 42px;
+    margin-top: 20px;
+    margin-bottom: 40px;
 }
+
+
+/* Subheadings */
 
 .section h3 {
     font-size: 23px;
     color: #0b3064;
     margin-top: 30px;
+    margin-bottom: 18px;
 }
+
+
+/* Paragraphs */
 
 .section p {
     font-size: 18px;
     line-height: 1.75;
     text-align: justify;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
+
+
+/* Hyperlinks */
 
 .section a {
     color: #0000cc;
@@ -186,18 +324,24 @@ body {
     text-decoration: underline;
 }
 
+
+/* Lists */
+
 .section ul,
 .section ol {
     font-size: 18px;
-    line-height: 1.8;
-    padding-left: 25px;
+    line-height: 1.7;
+    padding-left: 28px;
 }
 
 .section li {
-    margin-bottom: 12px;
+    margin-bottom: 18px;
 }
 
-/* Infinity animation */
+
+/* ===================================== */
+/* INFINITY ANIMATION                    */
+/* ===================================== */
 
 .infinity-footer {
     margin-top: 55px;
@@ -207,9 +351,10 @@ body {
 
 .infinity-text {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 27px;
+    font-size: 28px;
     font-weight: bold;
     color: #800000;
+    letter-spacing: 0.3px;
 }
 
 .infinity-cursor {
@@ -223,12 +368,17 @@ body {
 }
 
 @keyframes blink {
+
     50% {
         opacity: 0;
     }
+
 }
 
-/* Copyright footer */
+
+/* ===================================== */
+/* COPYRIGHT FOOTER                      */
+/* ===================================== */
 
 .footer {
     margin-top: auto;
@@ -238,7 +388,10 @@ body {
     color: #666666;
 }
 
-/* Mobile and tablet layout */
+
+/* ===================================== */
+/* MOBILE RESPONSIVENESS                 */
+/* ===================================== */
 
 @media screen and (max-width: 900px) {
 
@@ -252,40 +405,55 @@ body {
     }
 
     .profile-photo {
-        width: 190px;
-        height: 190px;
+        width: 185px;
+        height: 185px;
     }
 
     .sidebar h1 {
         font-size: 35px;
-        margin-top: 22px;
+        margin-top: 20px;
     }
 
     .social-links {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 12px 18px;
     }
 
     .social-links a {
         margin-bottom: 5px;
     }
 
-    .main-content {
+    .main-content,
+    body.hide-sidebar .main-content {
         margin-left: 0;
         width: 100%;
-        padding: 25px;
-        min-height: auto;
+        padding: 15px 20px 25px;
     }
 
     .navbar {
         justify-content: center;
-        gap: 15px 20px;
+        gap: 8px 15px;
+        padding: 10px 0;
     }
 
-    .navbar a {
+    .navbar > a,
+    .navbar .dropbtn {
         font-size: 17px;
+    }
+
+    .navbar .dropdown-content {
+        width: max-content;
+        max-width: 90vw;
+        padding: 4px 0;
+    }
+
+    .navbar .dropdown-content a {
+        font-size: 17px;
+        padding: 4px 10px;
+        line-height: 1.2;
+        white-space: normal;
     }
 
     .section {
@@ -303,6 +471,11 @@ body {
         text-align: left;
     }
 
+    .section ul,
+    .section ol {
+        font-size: 17px;
+    }
+
     .infinity-text {
         font-size: clamp(17px, 5vw, 24px);
     }
@@ -310,6 +483,7 @@ body {
     .footer {
         margin-top: 50px;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -322,13 +496,16 @@ body {
 }
 
 </style>
+
 </head>
+
 
 <body>
 
-<!-- ============================= -->
-<!-- LEFT SIDEBAR                  -->
-<!-- ============================= -->
+
+<!-- ===================================== -->
+<!-- LEFT SIDEBAR                          -->
+<!-- ===================================== -->
 
 <aside class="sidebar">
 
@@ -349,198 +526,67 @@ body {
 
     <div class="interests">
 
-        Operator Theory
+        Operator Theory<br>
+        Perturbation Theory
 
     </div>
 
-    <div class="email">
-        <a href="mailto:saikatg.math@gmail.com">
-            saikatg.math@gmail.com
-        </a>
-    </div>
+
+    <!-- Add your email address here if required -->
+
 
     <div class="social-links">
 
-        <a href="https://orcid.org/0009-0009-6882-1191" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://orcid.org/0009-0009-6882-1191"
+           target="_blank" rel="noopener">
+            ORCID
+        </a>
 
-        <a href="https://scholar.google.com/citations?hl=en&user=jyze2swAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://arxiv.org/a/giri_s_3.html"
+           target="_blank" rel="noopener">
+            arXiv
+        </a>
 
-        <a href="https://arxiv.org/a/giri_s_3.html" target="_blank" rel="noopener">arXiv</a>
+        <a href="https://www.researchgate.net/profile/Saikat-Giri-2"
+           target="_blank" rel="noopener">
+            ResearchGate
+        </a>
 
-        <a href="https://www.researchgate.net/profile/Saikat-Giri-2" target="_blank" rel="noopener">ResearchGate</a>
-
-        <a href="https://mathscinet.ams.org/mathscinet/author?authorId=1618001" target="_blank" rel="noopener">MathSciNet</a>
+        <a href="https://mathscinet.ams.org/mathscinet/author?authorId=1618001"
+           target="_blank" rel="noopener">
+            MathSciNet
+        </a>
 
     </div>
 
 </aside>
 
 
-<!-- ============================= -->
-<!-- RIGHT SIDE CONTENT            -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- MAIN CONTENT                          -->
+<!-- ===================================== -->
 
 <main class="main-content">
 
-<style>
 
-/* Top-centred navigation menu */
-
-.navbar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    width: 100%;
-    padding: 12px 0;
-    margin: 0 auto;
-    background-color: #ffffff;
-    border-bottom: 2px solid #d2d8e0;
-    position: relative;
-    z-index: 1000;
-}
-
-/* Main navigation links */
-
-.navbar > a,
-.navbar .dropbtn {
-    display: inline-block;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
-    font-weight: bold;
-    color: #0b3064;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 4px 0;
-    margin: 0;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    line-height: 1.3;
-}
-
-/* Main navigation hover effect */
-
-.navbar > a:hover,
-.navbar > a.active,
-.navbar .dropbtn:hover {
-    color: #0b3064;
-    border-bottom: 2px solid #0b3064;
-}
-
-/* About Me dropdown */
-
-.navbar .dropdown {
-    position: relative;
-    display: inline-block;
-    margin: 0;
-    padding: 0;
-}
-
-/* Dropdown box */
-
-.navbar .dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: -12px;
-    transform: none;
-    width: max-content;
-    background-color: #ffffff;
-    border: none;
-    border-radius: 4px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
-    padding: 5px 0;
-    margin: 0;
-    z-index: 1001;
-}
-
-/* Dropdown options */
-
-.navbar .dropdown-content a {
-    display: block;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
-    font-weight: bold;
-    color: #0b3064;
-    background-color: #ffffff;
-    text-decoration: none;
-    text-align: left;
-    white-space: nowrap;
-    padding: 3px 12px;
-    margin: 0;
-    border: none !important;
-    line-height: 1.2;
-}
-
-/* Dropdown hover effect */
-
-.navbar .dropdown-content a:hover {
-    background-color: #f0f5fb;
-    color: #0b3064;
-    text-decoration: none;
-    border: none !important;
-}
-
-/* Show dropdown */
-
-.navbar .dropdown-content.show {
-    display: block;
-}
-
-/* Mobile responsiveness */
-
-@media screen and (max-width: 768px) {
-
-    .navbar {
-        justify-content: center;
-        gap: 8px 15px;
-        padding: 10px 0;
-    }
-
-    .navbar > a,
-    .navbar .dropbtn {
-        font-size: 17px;
-    }
-
-    .navbar .dropdown-content {
-        left: 50%;
-        transform: translateX(-50%);
-        width: max-content;
-        max-width: 90vw;
-        padding: 4px 0;
-    }
-
-    .navbar .dropdown-content a {
-        font-size: 17px;
-        padding: 3px 10px;
-        line-height: 1.2;
-        white-space: normal;
-    }
-
-}
-
-</style>
-
-
-<!-- ============================= -->
-<!-- NAVIGATION MENU               -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- NAVIGATION MENU                       -->
+<!-- ===================================== -->
 
 <nav class="navbar">
 
     <a href="#home" class="active">Home</a>
 
 
-    <!-- About Me -->
+    <!-- About Me Dropdown -->
 
     <div class="dropdown">
 
         <button type="button"
                 class="dropbtn"
-                onclick="toggleDropdown()">
+                id="aboutButton"
+                aria-expanded="false"
+                aria-controls="aboutDropdown">
 
             About Me ▾
 
@@ -561,104 +607,59 @@ body {
     </div>
 
 
-    <!-- Research -->
-
     <a href="#research">Research</a>
-
-
-    <!-- Publications -->
 
     <a href="#publications">Publications</a>
 
-
-    <!-- Talks -->
-
     <a href="#talks">Talks</a>
-
-
-    <!-- Workshops and Conferences -->
 
     <a href="#workshops">Workshops and Conferences</a>
 
-
-    <!-- Teaching -->
-
     <a href="#teaching">Teaching</a>
-
-
-    <!-- Contact -->
 
     <a href="#contact">Contact</a>
 
 </nav>
 
 
-<!-- ============================= -->
-<!-- DROPDOWN JAVASCRIPT           -->
-<!-- ============================= -->
-
-<script>
-
-function toggleDropdown() {
-
-    document.getElementById("aboutDropdown")
-        .classList.toggle("show");
-
-}
-
-/* Close dropdown when clicking outside */
-
-document.addEventListener("click", function(event) {
-
-    if (!event.target.closest(".dropbtn")) {
-
-        document.getElementById("aboutDropdown")
-            .classList.remove("show");
-
-    }
-
-});
-
-/* Close dropdown when pressing Escape */
-
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-
-        document.getElementById("aboutDropdown")
-            .classList.remove("show");
-
-    }
-
-});
-
-</script>
-
-
-<!-- ============================= -->
-<!-- HOME                          -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- HOME                                  -->
+<!-- ===================================== -->
 
 <section id="home" class="section active">
 
     <h2>Welcome</h2>
 
     <p>
-        I am a Research Associate in the <a href="https://www.iitg.ac.in/maths/">Department of Mathematics</a> at <a href="https://www.iitg.ac.in/">IIT Guwahati</a>. I did my PhD from <a href="https://www.iitg.ac.in/">IIT Guwahati</a> under the supervision of Dr. Arup Chattopadhyay.
+        I am a Research Scholar in the
+        <a href="https://www.iitg.ac.in/maths/">
+            Department of Mathematics</a>
+        at
+        <a href="https://www.iitg.ac.in/">
+            IIT Guwahati</a>,
+        working under the supervision of
+        <a href="https://sites.google.com/view/arupchattopadhyay/home">
+            Dr. Arup Chattopadhyay</a>.
     </p>
 
     <p>
-        My research interests lie primarily in operator theory, particularly in Multilinear Operator Integrals (MOIs) and their applications to perturbation theory.
+        My research interests lie primarily in operator theory,
+        particularly in Multilinear Operator Integrals (MOIs)
+        and their applications to perturbation theory.
     </p>
 
     <p>
-        You can find my CV <a href="https://drive.google.com/file/d/1ocC5M1qXtksnibPL8YPl5lh_PK8_8aGu/view?usp=sharing" target="_blank" rel="noopener">here</a>.
+        You can find my CV
+        <a href="https://drive.google.com/file/d/1ocC5M1qXtksnibPL8YPl5lh_PK8_8aGu/view?usp=sharing"
+           target="_blank" rel="noopener">here</a>.
     </p>
+
+
+    <!-- Infinity animation -->
 
     <div class="infinity-footer">
 
-        <span class="infinity-text"
-              id="infinityText">In the realm of Infinity...</span><span
+        <span class="infinity-text" id="infinityText">In the realm of Infinity...</span><span
               class="infinity-cursor"
               aria-hidden="true"></span>
 
@@ -667,60 +668,98 @@ document.addEventListener("keydown", function(event) {
 </section>
 
 
-<!-- ============================= -->
-<!-- ABOUT                         -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- EDUCATION                             -->
+<!-- ===================================== -->
 
-<section id="about" class="section">
+<section id="education" class="section">
 
-    <h2>About Me</h2>
-
-    <p>
-        Hi, I’m Saikat Giri. Welcome to my homepage.
-    </p>
-
-    <p>
-        I am currently pursuing my Ph.D. in the
-        Department of Mathematics at the Indian Institute
-        of Technology Guwahati, under the supervision of
-        Dr. Arup Chattopadhyay.
-    </p>
-
-    <h3>Education</h3>
+    <h2>Education</h2>
 
     <ul>
 
         <li>
-            Ph.D. in Mathematics (ongoing),
-            Indian Institute of Technology Guwahati.
+            <strong>Ph.D. in Mathematics (Ongoing)</strong><br>
+            Indian Institute of Technology Guwahati<br>
+            Supervisor:
+            <a href="https://sites.google.com/view/arupchattopadhyay/home">
+                Dr. Arup Chattopadhyay
+            </a>
         </li>
 
-        <!-- Add your M.Sc. and B.Sc. details here -->
+        <!-- Add your M.Sc. details here -->
+
+        <!-- Add your B.Sc. details here -->
 
     </ul>
 
 </section>
 
 
-<!-- ============================= -->
-<!-- RESEARCH                      -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- EXPERIENCE                            -->
+<!-- ===================================== -->
+
+<section id="experience" class="section">
+
+    <h2>Experience</h2>
+
+    <ul>
+
+        <li>
+
+            <strong>Research Scholar</strong><br>
+            Department of Mathematics<br>
+            Indian Institute of Technology Guwahati
+
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- ===================================== -->
+<!-- AWARDS AND SCHOLARSHIPS               -->
+<!-- ===================================== -->
+
+<section id="awards" class="section">
+
+    <h2>Awards and Scholarships</h2>
+
+    <p>To be updated.</p>
+
+</section>
+
+
+<!-- ===================================== -->
+<!-- RESEARCH VISITS                       -->
+<!-- ===================================== -->
+
+<section id="visits" class="section">
+
+    <h2>Research Visits</h2>
+
+    <p>To be updated.</p>
+
+</section>
+
+
+<!-- ===================================== -->
+<!-- RESEARCH                              -->
+<!-- ===================================== -->
 
 <section id="research" class="section">
 
-    <h2>Research Interests</h2>
+    <h2>Research</h2>
 
-    <p>
-        My research interests lie primarily in operator theory,
-        particularly in Multilinear Operator Integrals (MOIs)
-        and their applications to perturbation theory.
-    </p>
+    <h3>Research Interests</h3>
 
     <ul>
 
         <li>Operator Theory</li>
 
-        <li>Multilinear Operator Integrals (MOIs)</li>
+        <li>Multilinear Operator Integrals</li>
 
         <li>Perturbation Theory</li>
 
@@ -729,17 +768,17 @@ document.addEventListener("keydown", function(event) {
 </section>
 
 
-<!-- ============================= -->
-<!-- PUBLICATIONS                  -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- PUBLICATIONS                          -->
+<!-- ===================================== -->
 
 <section id="publications" class="section">
 
     <h2>Publications and Preprints</h2>
 
     <p>
-        My research articles and preprints can be found
-        on the following academic platforms.
+        My research articles and preprints can be found on
+        the following academic platforms.
     </p>
 
     <ul>
@@ -767,14 +806,14 @@ document.addEventListener("keydown", function(event) {
 
     </ul>
 
-    <!-- Add individual publications here -->
+    <!-- Add your publications here -->
 
 </section>
 
 
-<!-- ============================= -->
-<!-- TALKS                         -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- TALKS                                 -->
+<!-- ===================================== -->
 
 <section id="talks" class="section">
 
@@ -782,14 +821,25 @@ document.addEventListener("keydown", function(event) {
 
     <p>To be updated.</p>
 
-    <!-- Add your invited and contributed talks here -->
+</section>
+
+
+<!-- ===================================== -->
+<!-- WORKSHOPS AND CONFERENCES             -->
+<!-- ===================================== -->
+
+<section id="workshops" class="section">
+
+    <h2>Workshops and Conferences</h2>
+
+    <p>To be updated.</p>
 
 </section>
 
 
-<!-- ============================= -->
-<!-- TEACHING                      -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- TEACHING                              -->
+<!-- ===================================== -->
 
 <section id="teaching" class="section">
 
@@ -797,40 +847,29 @@ document.addEventListener("keydown", function(event) {
 
     <p>To be updated.</p>
 
-    <!-- Add your teaching experience here -->
-
 </section>
 
 
-<!-- ============================= -->
-<!-- SERVICE                       -->
-<!-- ============================= -->
-
-<section id="service" class="section">
-
-    <h2>Academic Service</h2>
-
-    <p>To be updated.</p>
-
-    <!-- Add your academic service details here -->
-
-</section>
-
-
-<!-- ============================= -->
-<!-- CONTACT                       -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- CONTACT                               -->
+<!-- ===================================== -->
 
 <section id="contact" class="section">
 
     <h2>Contact</h2>
 
     <p>
+
         <strong>Saikat Giri</strong><br>
+
         Department of Mathematics<br>
+
         Indian Institute of Technology Guwahati<br>
+
         Guwahati, Assam – 781039<br>
+
         India
+
     </p>
 
     <!-- Add your email address here -->
@@ -838,9 +877,9 @@ document.addEventListener("keydown", function(event) {
 </section>
 
 
-<!-- ============================= -->
-<!-- FOOTER                        -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- FOOTER                                -->
+<!-- ===================================== -->
 
 <footer class="footer">
 
@@ -851,13 +890,128 @@ document.addEventListener("keydown", function(event) {
 </main>
 
 
-<!-- ============================= -->
-<!-- JAVASCRIPT                    -->
-<!-- ============================= -->
+<!-- ===================================== -->
+<!-- JAVASCRIPT                            -->
+<!-- ===================================== -->
 
 <script>
 
-/* Navigation functionality */
+/* ===================================== */
+/* ABOUT ME DROPDOWN                     */
+/* ===================================== */
+
+const aboutButton = document.getElementById("aboutButton");
+
+const dropdown = document.getElementById("aboutDropdown");
+
+
+function closeDropdown() {
+
+    dropdown.classList.remove("show");
+
+    aboutButton.setAttribute("aria-expanded", "false");
+
+}
+
+
+function positionDropdown() {
+
+    dropdown.style.left = "-12px";
+
+    const rect = dropdown.getBoundingClientRect();
+
+    let offset = -12;
+
+    if (rect.right > window.innerWidth - 10) {
+
+        offset -= rect.right - window.innerWidth + 10;
+
+    }
+
+    if (rect.left < 10) {
+
+        offset += 10 - rect.left;
+
+    }
+
+    dropdown.style.left = offset + "px";
+
+}
+
+
+aboutButton.addEventListener("click", function() {
+
+    const opened = dropdown.classList.toggle("show");
+
+    aboutButton.setAttribute("aria-expanded", String(opened));
+
+    if (opened) {
+
+        positionDropdown();
+
+    }
+
+});
+
+
+/* Close dropdown when clicking outside */
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".dropdown")) {
+
+        closeDropdown();
+
+    }
+
+});
+
+
+/* Close after selecting an option */
+
+dropdown.addEventListener("click", function(event) {
+
+    if (event.target.closest("a")) {
+
+        closeDropdown();
+
+    }
+
+});
+
+
+/* Close dropdown using Escape */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape" &&
+        dropdown.classList.contains("show")) {
+
+        closeDropdown();
+
+        aboutButton.focus();
+
+    }
+
+});
+
+
+/* Reposition dropdown on window resize */
+
+window.addEventListener("resize", function() {
+
+    if (dropdown.classList.contains("show")) {
+
+        positionDropdown();
+
+    }
+
+});
+
+
+/* ===================================== */
+/* PAGE NAVIGATION                       */
+/* ===================================== */
 
 function showSection() {
 
@@ -867,9 +1021,25 @@ function showSection() {
 
     let page = window.location.hash.substring(1);
 
+
+    /* Default page */
+
     if (!Array.from(sections).some(section => section.id === page)) {
+
         page = "home";
+
     }
+
+
+    /* Show sidebar only on Home */
+
+    document.body.classList.toggle(
+        "hide-sidebar",
+        page !== "home"
+    );
+
+
+    /* Display selected section */
 
     sections.forEach(function(section) {
 
@@ -880,6 +1050,9 @@ function showSection() {
 
     });
 
+
+    /* Highlight active navigation link */
+
     links.forEach(function(link) {
 
         const active = link.getAttribute("href") === "#" + page;
@@ -887,38 +1060,63 @@ function showSection() {
         link.classList.toggle("active", active);
 
         if (active) {
+
             link.setAttribute("aria-current", "page");
+
         } else {
+
             link.removeAttribute("aria-current");
+
         }
 
     });
 
-    if (window.innerWidth <= 900 && window.location.hash) {
 
-        document.querySelector(".main-content")
-            .scrollIntoView();
+    /* Highlight About Me */
 
-    } else {
+    const aboutPages = [
 
-        window.scrollTo(0, 0);
+        "education",
+        "experience",
+        "awards",
+        "visits"
 
-    }
+    ];
+
+    aboutButton.classList.toggle(
+        "active",
+        aboutPages.includes(page)
+    );
+
+
+    /* Close dropdown */
+
+    closeDropdown();
+
+
+    /* Return to top */
+
+    window.scrollTo(0, 0);
 
 }
+
 
 window.addEventListener("hashchange", showSection);
 
 showSection();
 
 
-/* Automatic copyright year */
+/* ===================================== */
+/* AUTOMATIC COPYRIGHT YEAR              */
+/* ===================================== */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
-/* Infinity typing animation */
+/* ===================================== */
+/* INFINITY TYPING ANIMATION             */
+/* ===================================== */
 
 (function () {
 
@@ -933,14 +1131,17 @@ document.getElementById("year").textContent =
     ).matches) {
 
         element.textContent = text;
+
         return;
 
     }
 
     let index = 0;
+
     let deleting = false;
 
     element.textContent = "";
+
 
     function typeWriter() {
 
@@ -991,4 +1192,5 @@ document.getElementById("year").textContent =
 </script>
 
 </body>
+
 </html>
